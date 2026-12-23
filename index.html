@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luksii ველოსიპედების ატელიე</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..800&family=Unbounded:wght@500;700&display=swap">
+<!-- Select2 jQuery Plugin CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#catalog">Luksii</a>
+  <nav>
+    <a href="#catalog">კატალოგი</a>
+    <a href="#build">კონფიგურატორი</a>
+    <a href="#compare">შედარება</a>
+    <a href="#saved">შენახული <b id="savedCount">0</b></a>
+  </nav>
+</header>
+
+<main>
+  <div id="globalError" class="error" hidden></div>
+
+  <section id="catalog" class="view">
+    <div class="intro">
+      <h1>ააწყვე ველოსიპედი, რომელიც მხოლოდ შენია</h1>
+      <p>აირჩიე მოდელი, ზომა, საღებავი და კომპონენტები. ნახატი და ფასი მაშინვე იცვლება.</p>
+    </div>
+    <div class="catalog-tools">
+      <div class="filters" id="filters"></div>
+      <input type="search" id="searchInput" placeholder="მოძებნე მოდელი...">
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="build" class="view" hidden>
+    <div class="builder">
+      <div class="stage">
+        <div class="stage-head"><h2 id="bTitle"></h2><p id="bSub"></p></div>
+        <div id="bike" aria-live="polite"></div>
+        <div class="pricebar">
+          <div><span>საერთო ფასი</span><output id="total"></output></div>
+          <div class="btns">
+            <button class="btn ghost" id="saveBtn">შენახვა</button>
+            <button class="btn" id="orderBtn">შეკვეთა</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="steps" id="steps" role="tablist"></div>
+        <div id="options"></div>
+        <div class="summary"><h3>შენი კონფიგურაცია</h3><dl id="summary"></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="view" hidden>
+    <h2>ორი მოდელის შედარება</h2>
+    <div class="cmp-pick">
+      <label>პირველი მოდელი<select id="cmpA"></select></label>
+      <label>მეორე მოდელი<select id="cmpB"></select></label>
+    </div>
+    <div class="table-wrap"><table id="cmpTable"></table></div>
+  </section>
+
+  <section id="saved" class="view" hidden>
+    <h2>შენახული კონფიგურაციები</h2>
+    <div class="grid" id="savedList"></div>
+    <div id="ordersBox" hidden><h2>ჩემი შეკვეთები</h2><ul id="orders"></ul></div>
+  </section>
+</main>
+
+<dialog id="orderDialog">
+  <form id="orderForm" novalidate>
+    <h2>შეკვეთის გაფორმება</h2>
+    <p id="orderInfo"></p>
+    <label>სახელი და გვარი<input id="fName" autocomplete="name" required></label>
+    <label>ტელეფონი<input id="fPhone" type="tel" autocomplete="tel" placeholder="5XX XX XX XX" required></label>
+    <label>ელფოსტა<input id="fEmail" type="email" autocomplete="email" required></label>
+    <p class="note">ეს სადემონსტრაციო საიტია: შეკვეთა არსად იგზავნება, ინახება მხოლოდ ამ ბრაუზერში.</p>
+    <p class="error" id="formError" role="alert"></p>
+    <div class="btns">
+      <button type="button" class="btn ghost" id="cancelOrder">გაუქმება</button>
+      <button class="btn">შეკვეთის დადასტურება</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<!-- jQuery & Select2 Plugin -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<!-- ES6 Module Entry Point -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
